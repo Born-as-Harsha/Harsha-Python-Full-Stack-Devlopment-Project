@@ -1,0 +1,107 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+}
+
+.container {
+    padding: 30px;
+}
+
+.crud-grid {
+    display: flex;
+    gap: 25px;
+}
+
+.col {
+    flex: 1;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ================= BOX COLORS ================= */
+
+.create {
+    background-color: #4e73df;
+    color: white;
+}
+
+.read {
+    background-color: #1cc88a;
+    color: white;
+}
+
+.update {
+    background-color: #f6c23e;
+    color: black;
+}
+
+.delete {
+    background-color: #e74a3b;
+    color: white;
+}
+
+/* ================= INPUT ================= */
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Matching buttons */
+
+.create .btn {
+    background: white;
+    color: #4e73df;
+}
+
+.read .btn {
+    background: white;
+    color: #1cc88a;
+}
+
+.update .btn {
+    background: black;
+    color: #f6c23e;
+}
+
+.delete .btn {
+    background: white;
+    color: #e74a3b;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+.home-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    transition: 0.3s ease;
+}
+
+.home-btn:hover {
+    transform: scale(1.01);
+    opacity: 0.9;
+}}

@@ -1,0 +1,74 @@
+{% extends 'navbar/adminnavbar.html' %}
+
+{% block body %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    }
+
+    .login-card {
+        max-width: 400px;
+        margin: auto;
+        margin-top: 80px;
+        padding: 30px;
+        border-radius: 15px;
+        background: #ffffff;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .login-title {
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #2c5364;
+    }
+
+    .form-control {
+        border-radius: 10px;
+    }
+
+    .btn-custom {
+        width: 100%;
+        border-radius: 10px;
+        background: #2c5364;
+        color: white;
+        font-weight: bold;
+    }
+
+    .btn-custom:hover {
+        background: #203a43;
+    }
+
+    .error-text {
+        text-align: center;
+        color: red;
+        margin-bottom: 10px;
+    }
+</style>
+
+<div class="login-card">
+    <h3 class="login-title">Admin Login</h3>
+
+    {% if error %}
+        <p class="error-text">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="email" name="email" placeholder="Enter Email"
+               class="form-control mb-3" required>
+
+        <input type="password" name="password" placeholder="Enter Password"
+               class="form-control mb-3" required>
+
+        <button type="submit" class="btn btn-custom">Login</button>
+    </form>
+
+    <div class="text-center mt-3">
+        <small>Don't have an account? <a href="#">Sign Up</a></small>
+    </div>
+</div>
+
+{% endblock %}

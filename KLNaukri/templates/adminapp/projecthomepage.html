@@ -1,0 +1,101 @@
+{% extends 'navbar/adminnavbar.html' %}
+{% load static %}
+
+{% block body %}
+
+<style>
+.hero-title {
+    text-align: center;
+    font-weight: 700;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    color: #1e293b;
+}
+
+.carousel-item {
+    position: relative;
+}
+
+.carousel-item::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 500px;
+    background: rgba(0, 0, 0, 0.45);
+    top: 0;
+    left: 0;
+}
+
+.carousel-caption {
+    z-index: 2;
+}
+
+.carousel-caption h5 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.carousel-caption p {
+    font-size: 18px;
+}
+</style>
+
+<div class="container-fluid px-0">
+
+    <!-- Professional Heading -->
+    <h1 class="hero-title">Welcome to Project Dashboard</h1>
+
+    <!-- Carousel -->
+    <div id="carouselExampleCaptions" class="carousel slide shadow-lg" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0"
+                class="active"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="{% static 'images/1.jpg' %}" width="100%" height="500px" alt="Slide 1">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Innovation & Learning</h5>
+                    <p>Building practical knowledge with real-time projects.</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'images/2.jpg' %}" width="100%" height="500px" alt="Slide 2">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Technology & Development</h5>
+                    <p>Enhancing skills in Python, Django & Full Stack.</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="{% static 'images/3.jpg' %}" width="100%" height="500px" alt="Slide 3">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Future Ready</h5>
+                    <p>Preparing for placements with strong fundamentals.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button"
+            data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button"
+            data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+</div>
+
+{% endblock %}

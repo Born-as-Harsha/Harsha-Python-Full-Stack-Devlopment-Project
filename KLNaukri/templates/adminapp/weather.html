@@ -1,0 +1,114 @@
+{% extends 'navbar/adminnavbar.html' %}
+{% load static %}
+
+{% block body %}
+
+<div class="container-fluid mt-4">
+
+```
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="mb-0">🌤 Weather Analytics Dashboard</h3>
+                <small>Real-Time Weather Checker</small>
+            </div>
+
+            <div class="card-body p-4">
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="row g-3">
+
+                        <div class="col-md-9">
+                            <input type="text" name="city"
+                                   class="form-control form-control-lg"
+                                   placeholder="Enter City Name (Example: Hyderabad)"
+                                   required>
+                        </div>
+
+                        <div class="col-md-3 d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                🔍 Check
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+
+                {% if error %}
+                <div class="alert alert-danger mt-4 text-center">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                {% if weather.city %}
+
+                <div class="row mt-4 text-center">
+
+                    <div class="col-md-4">
+                        <div class="card bg-light border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="text-muted">City</h6>
+                                <h4>{{ weather.city }}</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card bg-light border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="text-muted">Temperature</h6>
+                                <h3 class="text-danger">
+                                    {{ weather.temperature }}°C
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card bg-light border-0 shadow-sm">
+                            <div class="card-body">
+                                <h6 class="text-muted">Humidity</h6>
+                                <h3 class="text-info">
+                                    {{ weather.humidity }}%
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card mt-4 border-0 shadow-sm">
+                    <div class="card-body text-center">
+
+                        <h5 class="text-secondary">Weather Condition</h5>
+
+                        <h3 class="text-success">
+                            {{ weather.description }}
+                        </h3>
+
+                    </div>
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="card-footer text-center text-muted">
+                KL Naukri Weather Module • Harshavardhan
+            </div>
+
+        </div>
+
+    </div>
+</div>
+```
+
+</div>
+
+{% endblock %}
